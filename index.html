@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>宇萌數位科技 | 2026 登塔計畫</title>
+    <title>宇萌數位科技 | 2026 登塔計畫 (Mobile Ready)</title>
 
     <!-- React & ReactDOM -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -87,8 +87,8 @@
             font-family: 'Noto Sans TC', sans-serif;
             background-color: #020617;
             color: #e2e8f0;
-            overflow-x: hidden;
-            font-size: 18px;
+            overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+            font-size: 16px; /* Base size adjustment for mobile */
         }
 
         /* Tech Background Grid */
@@ -119,23 +119,6 @@
             box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
             z-index: 10;
             position: relative;
-        }
-
-        .nav-btn-active {
-            background: rgba(6, 182, 212, 0.15);
-            border-bottom: 2px solid #06b6d4;
-            color: #22d3ee;
-            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-        }
-
-        .nav-btn:hover {
-            color: #22d3ee;
-        }
-
-        .gradient-text-tech {
-            background: linear-gradient(90deg, #06b6d4 0%, #a855f7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
         .scan-line {
@@ -293,11 +276,13 @@
             Hexagon: createIcon("Hexagon"),
             DollarSign: createIcon("DollarSign"),
             Trophy: createIcon("Trophy"),
-            MapPin: createIcon("MapPin"), // Added missing icon
-            Heart: createIcon("Heart"),   // Added missing icon
+            MapPin: createIcon("MapPin"),
+            Heart: createIcon("Heart"),
+            Menu: createIcon("Menu"), 
+            X: createIcon("X"),
         };
 
-        // --- FULL Data from PDF (Strictly Corrected) ---
+        // --- Data ---
         const strategies = {
             organization: {
                 title: "組織：AI、透明、流程",
@@ -379,13 +364,13 @@
                     {
                         dept: "營運中心",
                         action: "規模化與營收擴展",
-                        kpi: "智慧導覽 15 場域 / XRemote 4000 萬",
+                        kpi: "智慧導覽 2000 萬 / XRemote 4000 萬",
                         details: [
-                            { text: "智慧導覽擴展至 15 個合作場域，平均每場域 5,000 人次", deadline: "持續進行" },
-                            { text: "XRemote 工業/醫療型專案業績目標 4,000 萬", deadline: "持續進行" }
+                            { text: "智慧導覽 平均每場域 5,000 人次(檔期、常設)，業績 2,000 萬", deadline: "持續進行" },
+                            { text: "使用 XRemote 工業/醫療型專案 業績 4,000 萬", deadline: "持續進行" }
                         ]
                     },
-                     {
+                      {
                         dept: "技術中心",
                         action: "建立以Agentic AI為輔助的AR平台",
                         kpi: "編輯器/輕量AR",
@@ -441,10 +426,10 @@
                     {
                         dept: "營運中心",
                         action: "創新商業模式 (訂閱/授權)",
-                        kpi: "訂閱 1000 萬 / 被動收入 1000 萬",
+                        kpi: "訂閱 2000 萬 / 授權 2000 萬",
                         details: [
-                            { text: "產品線標準化與訂閱化轉型，目標營收 1,000 萬", deadline: "持續進行" },
-                            { text: "創新分潤與 IP 授權/聯名，目標被動收入與授權營收各 500 萬", deadline: "持續進行" },
+                            { text: "產品線標準化與訂閱化轉型，創新商模營收達 2,000 萬", deadline: "持續進行" },
+                            { text: "宇萌嘉年華/IP分潤（及課程）營收 2,000 萬", deadline: "持續進行" },
                             { text: "舉辦宇萌嘉年華/IP 活動至少 3 場", deadline: "持續進行" }
                         ]
                     },
@@ -459,24 +444,24 @@
                     },
                     {
                         dept: "技術中心",
-                        action: "利用AI+AR眼鏡的成熟，強化既有的CoreXR智慧光觀平台",
-                        kpi: "AI+AR眼鏡平台整合/AI+AR眼鏡智慧光觀",
+                        action: "AI+AR眼鏡智慧光觀平台",
+                        kpi: "眼鏡平台整合",
                         details: [
-                            { text: "將 CoreXR 平台核心功能適配(adapt)至至少一款主流AI+AR輕薄眼鏡，完成平台整合原型。", deadline: "2025/12/31" },
+                            { text: "將 CoreXR 平台核心功能適配至至少一款主流AI+AR輕薄眼鏡，完成平台整合原型。", deadline: "2025/12/31" },
                             { text: "對 CoreXR 智慧光觀平台的特定場景，在 AR 眼鏡上實現 2 個創新的 AI 輔助導覽功能。", deadline: "2025/12/31" }
                         ]
                     },
                     {
                         dept: "技術中心",
                         action: "強化虛實整合技術",
-                        kpi: "多人連線 / 虛擬人物/ 試穿戴",
+                        kpi: "多人連線 / 虛擬人物",
                         details: [
                             { text: "實現多人多場景連線整合原型", deadline: "2025/12/31" },
                             { text: "利用Agentic AI實現產品等級的虛擬人物", deadline: "2025/12/31" },
                             { text: "利用生成式AI強化既有試穿戴技術", deadline: "2025/12/31" }
                         ]
                     },
-                     {
+                      {
                         dept: "創意中心",
                         action: "3DGS 技術與場域互動",
                         kpi: "拍攝 SOP / 跨媒材展示",
@@ -599,34 +584,36 @@
             return (
                 <div className="bg-[#0f172a]/90 border border-slate-700 rounded-sm mb-4 overflow-hidden transition-all duration-300 hover:border-cyan-500/50 relative z-10">
                     <div
-                        className="p-6 flex items-center justify-between cursor-pointer hover:bg-slate-800/50"
+                        className="p-4 md:p-6 flex items-center justify-between cursor-pointer hover:bg-slate-800/50"
                         onClick={() => setIsExpanded(!isExpanded)}
                     >
-                        <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2 flex-wrap">
-                                <span className={`text-xs font-bold px-2 py-1 border border-slate-600 text-slate-300 uppercase`}>{item.dept}</span>
-                                <h4 className="text-lg md:text-xl font-bold text-white font-orbitron">{item.action}</h4>
+                        <div className="flex-1 pr-4">
+                            <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-3 mb-2">
+                                <span className={`self-start text-[10px] md:text-xs font-bold px-2 py-1 border border-slate-600 text-slate-300 uppercase`}>{item.dept}</span>
+                                <h4 className="text-base md:text-xl font-bold text-white font-orbitron leading-tight">{item.action}</h4>
                             </div>
-                            <div className="text-base text-slate-400 pl-1">{item.kpi}</div>
+                            <div className="text-sm md:text-base text-slate-400 pl-1">{item.kpi}</div>
                         </div>
-                        <div className={`text-cyan-400 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}>
-                            <Icons.ChevronDown size={28} />
+                        <div className={`text-cyan-400 transition-transform duration-300 shrink-0 ${isExpanded ? 'rotate-180' : ''}`}>
+                            <Icons.ChevronDown size={24} />
                         </div>
                     </div>
 
                     <div className={`bg-slate-900/50 border-t border-slate-800 transition-all duration-300 overflow-hidden ${isExpanded ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'}`}>
-                        <div className="p-6">
-                            <h5 className="text-sm font-bold text-cyan-500 mb-4 flex items-center gap-2">
+                        <div className="p-4 md:p-6">
+                            <h5 className="text-xs md:text-sm font-bold text-cyan-500 mb-4 flex items-center gap-2">
                                 <Icons.FileText size={16} />
-                                執行細節與里程碑 (Key Results & Deadlines)
+                                執行細節與里程碑
                             </h5>
                             <div className="space-y-4">
                                 {item.details && item.details.map((detail, idx) => (
-                                    <div key={idx} className="flex items-start gap-4 text-base border-b border-slate-800/50 pb-3 last:border-0 last:pb-0">
-                                        <div className="mt-1.5 shrink-0 w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_5px_currentColor]"></div>
-                                        <div className="flex-1 text-slate-300">{detail.text}</div>
+                                    <div key={idx} className="flex flex-col md:flex-row md:items-start gap-2 md:gap-4 text-sm md:text-base border-b border-slate-800/50 pb-3 last:border-0 last:pb-0">
+                                        <div className="flex items-start gap-2 flex-1">
+                                             <div className="mt-1.5 shrink-0 w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_5px_currentColor]"></div>
+                                             <div className="text-slate-300">{detail.text}</div>
+                                        </div>
                                         {detail.deadline && (
-                                            <div className="shrink-0 text-sm font-mono text-yellow-500 bg-yellow-900/10 px-2 py-1 rounded border border-yellow-500/20 flex items-center gap-1 whitespace-nowrap">
+                                            <div className="self-start md:self-auto shrink-0 text-xs md:text-sm font-mono text-yellow-500 bg-yellow-900/10 px-2 py-1 rounded border border-yellow-500/20 flex items-center gap-1 whitespace-nowrap ml-4 md:ml-0">
                                                 <Icons.Clock size={12} />
                                                 {detail.deadline}
                                             </div>
@@ -646,10 +633,10 @@
                 <div className={`absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity text-${color}-500`}>
                     {icon}
                 </div>
-                <h4 className="text-slate-400 font-mono text-sm uppercase tracking-wider mb-2">{title}</h4>
+                <h4 className="text-slate-400 font-mono text-xs md:text-sm uppercase tracking-wider mb-2 whitespace-nowrap">{title}</h4>
                 <div className="flex items-baseline gap-2">
-                    <span className={`text-4xl font-bold font-orbitron text-${color}-400`}>{value}</span>
-                    <span className="text-slate-500 text-sm font-bold">{unit}</span>
+                    <span className={`text-3xl md:text-4xl font-bold font-orbitron text-${color}-400`}>{value}</span>
+                    <span className="text-slate-500 text-xs md:text-sm font-bold">{unit}</span>
                 </div>
                 <div className="mt-4 pt-4 border-t border-slate-800">
                     <p className="text-slate-400 text-xs">{subtext}</p>
@@ -659,14 +646,14 @@
 
         const DataDashboardPage = () => {
             return (
-                <div className="animate-fade-in max-w-7xl mx-auto relative z-10">
-                    <div className="mb-12 flex items-center justify-between">
+                <div className="animate-fade-in max-w-7xl mx-auto relative z-10 pb-12">
+                    <div className="mb-12 flex flex-col md:flex-row items-start md:items-center justify-between">
                         <div>
-                            <h2 className="text-4xl font-bold text-white font-orbitron flex items-center gap-4">
-                                <Icons.BarChart3 className="text-cyan-400 w-10 h-10" />
-                                STRATEGIC_METRICS // 戰略數據
+                            <h2 className="text-3xl md:text-4xl font-bold text-white font-orbitron flex items-center gap-4">
+                                <Icons.BarChart3 className="text-cyan-400 w-8 h-8 md:w-10 md:h-10" />
+                                STRATEGIC_METRICS
                             </h2>
-                            <p className="text-slate-400 mt-3 text-xl">2026 年度關鍵量化指標總覽</p>
+                            <p className="text-slate-400 mt-3 text-lg md:text-xl">2026 年度關鍵量化指標總覽</p>
                         </div>
                     </div>
 
@@ -680,33 +667,33 @@
                                 title="XRemote 營收" 
                                 value="4,000" 
                                 unit="萬" 
-                                subtext="工業/醫療型專案業績目標" 
+                                subtext="使用 XRemote 工業/醫療型專案" 
                                 icon={<Icons.Zap size={60} />} 
                                 color="purple" 
                             />
                             <DataCard 
                                 title="創新商模營收" 
-                                value="1,000" 
+                                value="2,000" 
                                 unit="萬" 
                                 subtext="產品線標準化與訂閱化轉型" 
                                 icon={<Icons.Rocket size={60} />} 
                                 color="yellow" 
                             />
                             <DataCard 
-                                title="被動收入" 
-                                value="500" 
+                                title="IP/活動/課程營收" 
+                                value="2,000" 
                                 unit="萬" 
-                                subtext="創新分潤模式" 
-                                icon={<Icons.TrendingUp size={60} />} 
-                                color="green" 
-                            />
-                            <DataCard 
-                                title="IP 授權營收" 
-                                value="500" 
-                                unit="萬" 
-                                subtext="IP 轉授權或品牌聯名" 
+                                subtext="宇萌嘉年華/IP分潤" 
                                 icon={<Icons.Trophy size={60} />} 
                                 color="pink" 
+                            />
+                            <DataCard 
+                                title="智慧導覽業績" 
+                                value="2,000" 
+                                unit="萬" 
+                                subtext="平均每場域 5,000 人次(檔期、常設)" 
+                                icon={<Icons.MapPin size={60} />} 
+                                color="cyan" 
                             />
                         </div>
                     </div>
@@ -719,7 +706,7 @@
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div className="bg-[#0f172a]/90 border border-slate-700 p-6 rounded-sm">
                                 <div className="flex justify-between items-center mb-4">
-                                    <h4 className="text-slate-300 font-bold">專案毛利率目標</h4>
+                                    <h4 className="text-slate-300 font-bold whitespace-nowrap">專案毛利率目標</h4>
                                     <span className="text-cyan-400 font-bold font-mono">≥ 90%</span>
                                 </div>
                                 <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
@@ -728,7 +715,7 @@
                             </div>
                             <div className="bg-[#0f172a]/90 border border-slate-700 p-6 rounded-sm">
                                 <div className="flex justify-between items-center mb-4">
-                                    <h4 className="text-slate-300 font-bold">開發週期縮短</h4>
+                                    <h4 className="text-slate-300 font-bold whitespace-nowrap">開發週期縮短</h4>
                                     <span className="text-purple-400 font-bold font-mono">30%</span>
                                 </div>
                                 <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
@@ -737,7 +724,7 @@
                             </div>
                             <div className="bg-[#0f172a]/90 border border-slate-700 p-6 rounded-sm">
                                 <div className="flex justify-between items-center mb-4">
-                                    <h4 className="text-slate-300 font-bold">專案承載量提升</h4>
+                                    <h4 className="text-slate-300 font-bold whitespace-nowrap">專案承載量提升</h4>
                                     <span className="text-green-400 font-bold font-mono">200%</span>
                                 </div>
                                 <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
@@ -812,24 +799,24 @@
         // --- Page Components ---
 
         const HomePage = ({ onNavigate, toggleMusic }) => (
-            <div className="flex flex-col items-center justify-center min-h-[80vh] text-center relative">
-                {/* HUD Elements */}
-                <div className="hud-ring w-[600px] h-[600px] animate-spin-slow opacity-30"></div>
-                <div className="hud-ring w-[800px] h-[800px] animate-spin-reverse-slow opacity-20 border-dashed"></div>
+            <div className="flex flex-col items-center justify-center min-h-[80vh] text-center relative px-4">
+                {/* HUD Elements - Responsive sizing */}
+                <div className="hud-ring w-[90vw] h-[90vw] md:w-[600px] md:h-[600px] animate-spin-slow opacity-30"></div>
+                <div className="hud-ring w-[120vw] h-[120vw] md:w-[800px] md:h-[800px] animate-spin-reverse-slow opacity-20 border-dashed"></div>
 
                 <div className="z-10 max-w-5xl animate-fade-in pt-10">
-                    <div className="inline-flex items-center gap-3 px-8 py-3 rounded-none border border-cyan-500/50 bg-cyan-900/10 text-cyan-400 mb-10 font-orbitron tracking-[0.2em] text-lg uppercase backdrop-blur-md">
-                        <Icons.Activity size={20} className="animate-pulse" />
+                    <div className="inline-flex items-center gap-3 px-4 md:px-8 py-2 md:py-3 rounded-none border border-cyan-500/50 bg-cyan-900/10 text-cyan-400 mb-6 md:mb-10 font-orbitron tracking-[0.1em] md:tracking-[0.2em] text-sm md:text-lg uppercase backdrop-blur-md">
+                        <Icons.Activity size={16} className="animate-pulse md:w-5 md:h-5" />
                         <span>ARPLANET Strategic Protocol</span>
                     </div>
 
-                    <h2 className="text-xl md:text-2xl text-cyan-500 font-bold mb-4 tracking-widest uppercase">宇萌數位科技股份有限公司</h2>
+                    <h2 className="text-lg md:text-2xl text-cyan-500 font-bold mb-4 tracking-widest uppercase">宇萌數位科技股份有限公司</h2>
 
-                    <h1 className="text-5xl md:text-6xl font-black mb-8 leading-tight font-orbitron tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-purple-500 glitch-text" data-text="2026 登塔計畫">
+                    <h1 className="text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight font-orbitron tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-purple-500 glitch-text" data-text="2026 登塔計畫">
                         2026 登塔計畫
                     </h1>
 
-                    <p className="text-xl md:text-2xl text-slate-300 mb-16 leading-relaxed max-w-4xl mx-auto font-light tracking-wide">
+                    <p className="text-lg md:text-2xl text-slate-300 mb-10 md:mb-16 leading-relaxed max-w-4xl mx-auto font-light tracking-wide px-2">
                         啟動 <span className="text-cyan-400 font-bold drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">AI 組織透明化</span> 程序<br />
                         執行 <span className="text-purple-400 font-bold drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">產品複製模式</span> 與 <span className="text-yellow-400 font-bold drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]">創新引擎</span> 部署
                     </p>
@@ -840,7 +827,7 @@
                                 onNavigate('concept'); // Go to concept first
                                 toggleMusic(true);
                             }}
-                            className="group relative px-12 py-6 bg-transparent overflow-hidden rounded-sm border border-cyan-500 text-white font-bold font-orbitron text-xl transition-all hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:bg-cyan-950/30"
+                            className="group relative px-8 py-4 md:px-12 md:py-6 bg-transparent overflow-hidden rounded-sm border border-cyan-500 text-white font-bold font-orbitron text-lg md:text-xl transition-all hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:bg-cyan-950/30"
                         >
                             <div className="absolute inset-0 w-0 bg-cyan-600 transition-all duration-[250ms] ease-out group-hover:w-full opacity-20"></div>
                             <span className="relative flex items-center gap-3">
@@ -853,49 +840,49 @@
             </div>
         );
 
-        // --- Concept Page (The Tower Visual) ---
+        // --- Concept Page (The Tower Visual) - Responsive Fix ---
         const ConceptPage = () => (
-            <div className="animate-fade-in max-w-6xl mx-auto flex flex-col items-center justify-center min-h-[70vh]">
-                <div className="text-center mb-12">
-                    <h2 className="text-4xl font-bold text-white font-orbitron flex items-center justify-center gap-4">
-                        <Icons.Hexagon className="text-cyan-400 w-10 h-10" />
-                        STRATEGIC CONCEPT // 登塔模型
+            <div className="animate-fade-in max-w-6xl mx-auto flex flex-col items-center justify-center min-h-[70vh] pb-20">
+                <div className="text-center mb-8 md:mb-12 px-4">
+                    <h2 className="text-3xl md:text-4xl font-bold text-white font-orbitron flex flex-wrap items-center justify-center gap-2 md:gap-4">
+                        <Icons.Hexagon className="text-cyan-400 w-8 h-8 md:w-10 md:h-10" />
+                        STRATEGIC CONCEPT
                     </h2>
-                    <p className="text-slate-400 mt-4 text-xl tracking-wide">2026 戰略層級架構 Visualization</p>
+                    <p className="text-slate-400 mt-4 text-lg md:text-xl tracking-wide">2026 戰略層級架構 Visualization</p>
                 </div>
 
-                <div className="relative w-full max-w-3xl h-[600px] flex flex-col items-center justify-end pb-10 perspective-1000">
+                <div className="relative w-full max-w-3xl flex flex-col items-center justify-end pb-10 perspective-1000">
 
                     {/* Level 4: The Goal (Top) */}
-                    <div className="w-48 h-48 bg-yellow-500/20 border-2 border-yellow-400/80 mb-4 flex flex-col items-center justify-center relative hover:scale-110 transition-all duration-500 cursor-pointer group rounded-full animate-float">
+                    <div className="w-32 h-32 md:w-48 md:h-48 bg-yellow-500/20 border-2 border-yellow-400/80 mb-4 flex flex-col items-center justify-center relative hover:scale-110 transition-all duration-500 cursor-pointer group rounded-full animate-float z-20">
                         <div className="absolute inset-0 bg-yellow-400/10 rounded-full blur-xl animate-pulse"></div>
-                        <Icons.Target className="text-yellow-300 w-16 h-16 mb-2 drop-shadow-[0_0_15px_rgba(253,224,71,0.8)]" />
-                        <h3 className="text-2xl font-bold text-yellow-100 font-orbitron">願景 GOAL</h3>
-                        <p className="text-xs text-yellow-200 mt-1 font-mono">億元營收 • 市場領先</p>
+                        <Icons.Target className="text-yellow-300 w-12 h-12 md:w-16 md:h-16 mb-2 drop-shadow-[0_0_15px_rgba(253,224,71,0.8)]" />
+                        <h3 className="text-lg md:text-2xl font-bold text-yellow-100 font-orbitron">願景 GOAL</h3>
+                        <p className="text-[10px] md:text-xs text-yellow-200 mt-1 font-mono">億元營收 • 市場領先</p>
                     </div>
 
                     {/* Connecting Line */}
-                    <div className="h-10 w-1 bg-gradient-to-b from-yellow-500 to-purple-500"></div>
+                    <div className="h-8 md:h-10 w-1 bg-gradient-to-b from-yellow-500 to-purple-500"></div>
 
-                    {/* Level 3: Innovation (Spire) */}
-                    <div className="w-[300px] h-[100px] bg-gradient-to-b from-purple-900/80 to-purple-950/80 border-t-2 border-x border-purple-500/50 mb-1 flex flex-col items-center justify-center relative hover:bg-purple-800/50 transition-all tower-level">
-                        <Icons.Zap className="text-purple-400 w-8 h-8 mb-1" />
-                        <h3 className="text-xl font-bold text-white">創新 INNOVATION</h3>
-                        <p className="text-xs text-purple-300">成長引擎 • IP • 新商模</p>
+                    {/* Level 3: Innovation (Spire) - Responsive Width */}
+                    <div className="w-[75%] max-w-[300px] h-[80px] md:h-[100px] bg-gradient-to-b from-purple-900/80 to-purple-950/80 border-t-2 border-x border-purple-500/50 mb-1 flex flex-col items-center justify-center relative hover:bg-purple-800/50 transition-all tower-level z-10">
+                        <Icons.Zap className="text-purple-400 w-6 h-6 md:w-8 md:h-8 mb-1" />
+                        <h3 className="text-base md:text-xl font-bold text-white">創新 INNOVATION</h3>
+                        <p className="text-[10px] md:text-xs text-purple-300">成長引擎 • IP • 新商模</p>
                     </div>
 
-                    {/* Level 2: Product (Structure) */}
-                    <div className="w-[500px] h-[120px] bg-gradient-to-b from-cyan-900/80 to-cyan-950/80 border-t-2 border-x border-cyan-500/50 mb-1 flex flex-col items-center justify-center relative hover:bg-cyan-800/50 transition-all tower-level">
-                        <Icons.Layers className="text-cyan-400 w-8 h-8 mb-1" />
-                        <h3 className="text-xl font-bold text-white">產品 PRODUCT</h3>
-                        <p className="text-xs text-cyan-300">CoreXR • XRemote • 複製模式</p>
+                    {/* Level 2: Product (Structure) - Responsive Width */}
+                    <div className="w-[85%] max-w-[500px] h-[100px] md:h-[120px] bg-gradient-to-b from-cyan-900/80 to-cyan-950/80 border-t-2 border-x border-cyan-500/50 mb-1 flex flex-col items-center justify-center relative hover:bg-cyan-800/50 transition-all tower-level z-10">
+                        <Icons.Layers className="text-cyan-400 w-6 h-6 md:w-8 md:h-8 mb-1" />
+                        <h3 className="text-base md:text-xl font-bold text-white">產品 PRODUCT</h3>
+                        <p className="text-[10px] md:text-xs text-cyan-300">CoreXR • XRemote • 複製模式</p>
                     </div>
 
-                    {/* Level 1: Organization (Foundation) */}
-                    <div className="w-[700px] h-[140px] bg-gradient-to-b from-slate-800/90 to-slate-900/90 border-t-2 border-x border-slate-500/50 flex flex-col items-center justify-center relative hover:bg-slate-700/50 transition-all tower-level">
-                        <Icons.Database className="text-slate-400 w-8 h-8 mb-1" />
-                        <h3 className="text-xl font-bold text-white">組織 ORGANIZATION</h3>
-                        <p className="text-xs text-slate-300">AI • 透明 • 流程優化</p>
+                    {/* Level 1: Organization (Foundation) - Responsive Width */}
+                    <div className="w-[95%] max-w-[700px] h-[120px] md:h-[140px] bg-gradient-to-b from-slate-800/90 to-slate-900/90 border-t-2 border-x border-slate-500/50 flex flex-col items-center justify-center relative hover:bg-slate-700/50 transition-all tower-level z-10">
+                        <Icons.Database className="text-slate-400 w-6 h-6 md:w-8 md:h-8 mb-1" />
+                        <h3 className="text-base md:text-xl font-bold text-white">組織 ORGANIZATION</h3>
+                        <p className="text-[10px] md:text-xs text-slate-300">AI • 透明 • 流程優化</p>
                     </div>
 
                     {/* Ground Glow */}
@@ -905,18 +892,18 @@
         );
 
         const StrategyPage = () => (
-            <div className="animate-fade-in max-w-7xl mx-auto relative z-10">
-                <div className="mb-12 flex items-center justify-between">
+            <div className="animate-fade-in max-w-7xl mx-auto relative z-10 pb-12">
+                <div className="mb-12 flex flex-col md:flex-row items-start md:items-center justify-between">
                     <div>
-                        <h2 className="text-4xl font-bold text-white font-orbitron flex items-center gap-4">
-                            <Icons.MonitorSmartphone className="text-cyan-400 w-10 h-10" />
-                            CRITICAL_PATHS // 關鍵路徑
+                        <h2 className="text-3xl md:text-4xl font-bold text-white font-orbitron flex items-center gap-4">
+                            <Icons.MonitorSmartphone className="text-cyan-400 w-8 h-8 md:w-10 md:h-10" />
+                            CRITICAL_PATHS
                         </h2>
-                        <p className="text-slate-400 mt-3 text-xl">2026 三大戰略支柱 (點擊項目查看完整 OKR 細節)</p>
+                        <p className="text-slate-400 mt-3 text-lg md:text-xl">2026 三大戰略支柱</p>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 items-start">
                     {Object.entries(strategies).map(([key, data], idx) => (
                         <div key={key} className="holo-panel p-1 rounded-sm h-full hover:shadow-[0_0_30px_rgba(6,182,212,0.2)] transition-shadow duration-300">
                             <div className="bg-[#0f172a]/90 h-full p-6 relative flex flex-col">
@@ -926,10 +913,10 @@
                                     <div className={`p-4 bg-${data.color}-500/10 border border-${data.color}-500/30 text-${data.color}-400`}>
                                         {data.icon}
                                     </div>
-                                    <h3 className="text-2xl font-bold font-orbitron text-white">{data.title}</h3>
+                                    <h3 className="text-xl md:text-2xl font-bold font-orbitron text-white leading-tight whitespace-nowrap">{data.title.split('：')[0]}</h3>
                                 </div>
 
-                                <p className="text-slate-400 mb-8 text-lg leading-relaxed border-l-4 border-slate-700 pl-4">
+                                <p className="text-slate-400 mb-8 text-base md:text-lg leading-relaxed border-l-4 border-slate-700 pl-4">
                                     {data.goal}
                                 </p>
 
@@ -964,55 +951,55 @@
             const deptData = getDeptStrategies(currentDept.name);
 
             return (
-                <div className="animate-fade-in max-w-5xl mx-auto relative z-10">
-                    <div className="mb-10 flex items-end justify-between">
+                <div className="animate-fade-in max-w-5xl mx-auto relative z-10 pb-20">
+                    <div className="mb-8 md:mb-10 flex flex-col md:flex-row items-start md:items-end justify-between">
                         <div>
-                            <h2 className="text-4xl font-bold text-white font-orbitron flex items-center gap-4">
-                                <Icons.Users className="text-purple-400 w-10 h-10" />
-                                DEPT_STRATEGY // 部門部署
+                            <h2 className="text-3xl md:text-4xl font-bold text-white font-orbitron flex items-center gap-4">
+                                <Icons.Users className="text-purple-400 w-8 h-8 md:w-10 md:h-10" />
+                                DEPT_STRATEGY
                             </h2>
-                            <p className="text-slate-400 mt-3 text-xl">各單位 SPTS 執行計畫詳情</p>
+                            <p className="text-slate-400 mt-3 text-lg md:text-xl">各單位 SPTS 執行計畫詳情</p>
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 mb-10 border-b border-slate-800 pb-1">
+                    <div className="flex flex-wrap md:flex-nowrap gap-2 mb-6 md:mb-10 border-b border-slate-800 pb-1 overflow-x-auto">
                         {departments.map(dept => (
                             <button
                                 key={dept.id}
                                 onClick={() => setActiveDept(dept.id)}
-                                className={`px-8 py-4 flex items-center gap-3 font-orbitron transition-all rounded-t-lg text-lg
+                                className={`flex-1 md:flex-none min-w-[140px] px-4 md:px-8 py-3 md:py-4 flex items-center justify-center md:justify-start gap-2 md:gap-3 font-orbitron transition-all rounded-t-lg text-sm md:text-lg whitespace-nowrap
                                     ${activeDept === dept.id
                                         ? 'text-cyan-400 bg-cyan-950/40 border-t-2 border-x border-cyan-500/30'
                                         : 'text-slate-500 hover:text-cyan-200 hover:bg-slate-800/50'
                                     }`}
                             >
-                                {React.cloneElement(dept.icon, { size: 20 })}
+                                {React.cloneElement(dept.icon, { size: 18 })}
                                 <span className="font-bold">{dept.name}</span>
                             </button>
                         ))}
                     </div>
 
-                    <div className="holo-panel p-10 min-h-[500px] relative">
+                    <div className="holo-panel p-4 md:p-10 min-h-[500px] relative">
                         <div className="absolute top-6 right-6 opacity-20 hidden md:block">
                             <Icons.Code2 size={160} className="text-cyan-500" />
                         </div>
 
-                        <div className="flex justify-between items-center mb-10 pb-6 border-b border-cyan-900/30">
-                            <h3 className="text-3xl font-bold text-white font-orbitron">
+                        <div className="flex justify-between items-center mb-6 md:mb-10 pb-4 md:pb-6 border-b border-cyan-900/30">
+                            <h3 className="text-xl md:text-3xl font-bold text-white font-orbitron whitespace-nowrap">
                                 <span className="text-cyan-500">>></span> {currentDept.name}
                             </h3>
-                            <div className="px-4 py-2 bg-cyan-950/50 border border-cyan-500/30 text-sm text-cyan-400 font-mono">
-                                UNIT_STATUS: ACTIVE
+                            <div className="px-3 py-1 md:px-4 md:py-2 bg-cyan-950/50 border border-cyan-500/30 text-xs md:text-sm text-cyan-400 font-mono whitespace-nowrap">
+                                STATUS: ACTIVE
                             </div>
                         </div>
 
                         <div className="relative z-10">
                             {deptData.length > 0 ? (
                                 deptData.map((item, idx) => (
-                                    <div key={idx} className="mb-8">
-                                        <div className={`text-xs font-bold mb-3 uppercase tracking-[0.2em] text-${item.catColor}-400 flex items-center gap-2 font-orbitron`}>
+                                    <div key={idx} className="mb-6 md:mb-8">
+                                        <div className={`text-[10px] md:text-xs font-bold mb-2 md:mb-3 uppercase tracking-[0.2em] text-${item.catColor}-400 flex items-center gap-2 font-orbitron`}>
                                             <span className={`w-2 h-2 bg-${item.catColor}-500 shadow-[0_0_5px_currentColor]`}></span>
-                                            STRATEGY ALIGNMENT: {item.category.split('：')[0]}
+                                            STRATEGY: {item.category.split('：')[0]}
                                         </div>
                                         <ExpandableItem item={item} />
                                     </div>
@@ -1057,44 +1044,32 @@
                 { name: "立體化公仔", start: 75, duration: 25, color: "bg-pink-500", dept: "Creative" },
 
                 // Full Year / Long Term (Operations & Tech)
-                { name: "CoreXR/XRemote 規模化營運", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
+                { name: "CoreXR/XRemote 規模化", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
                 { name: "Agentic AI 平台 & WebAR", start: 0, duration: 100, color: "bg-blue-500", dept: "Tech" },
                 { name: "ISO27001 & CI/CD 導入", start: 0, duration: 100, color: "bg-blue-500", dept: "Tech" },
                 { name: "AI+AR 眼鏡適配", start: 0, duration: 100, color: "bg-blue-500", dept: "Tech" },
-                
-                // Added Operations Center Tasks (All from PDF)
-                { name: "AI 專案 SOP 系統", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
                 { name: "專案毛利守門指標", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
-                { name: "智慧導覽營運規模", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
-                { name: "XRemote 業績推廣", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
                 { name: "AI 賦能服務生態系", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
-                { name: "開發週期縮短 & AI 模組", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
-                { name: "產品決策數據儀表板", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
-                { name: "創新商模營收", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
-                { name: "宇萌嘉年華/IP活動", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
-                { name: "被動收入與授權", start: 0, duration: 100, color: "bg-green-500", dept: "Ops" },
             ];
 
             return (
-                <div className="holo-panel p-8 mt-8">
-                    {/* Header Removed */}
-
-                    <div className="w-full overflow-x-auto">
-                        <div className="min-w-[800px]">
-                            <div className="flex mb-6 text-center font-mono text-lg text-slate-400 border-b border-slate-700 pb-2">
-                                <div className="w-48 md:w-64 shrink-0 text-right pr-4 text-slate-500">TASK / PERIOD</div>
+                <div className="holo-panel p-4 md:p-8 mt-8">
+                    <div className="w-full overflow-x-auto pb-4">
+                        <div className="min-w-[700px] md:min-w-[800px]">
+                            <div className="flex mb-6 text-center font-mono text-sm md:text-lg text-slate-400 border-b border-slate-700 pb-2">
+                                <div className="w-40 md:w-64 shrink-0 text-right pr-4 text-slate-500">TASK / PERIOD</div>
                                 <div className="flex-1 grid grid-cols-4">
-                                    <div className="border-l border-slate-700">Q1 <span className="text-sm block text-slate-600">Jan-Mar</span></div>
-                                    <div className="border-l border-slate-700">Q2 <span className="text-sm block text-slate-600">Apr-Jun</span></div>
-                                    <div className="border-l border-slate-700">Q3 <span className="text-sm block text-slate-600">Jul-Sep</span></div>
-                                    <div className="border-l border-slate-700">Q4 <span className="text-sm block text-slate-600">Oct-Dec</span></div>
+                                    <div className="border-l border-slate-700">Q1 <span className="text-[10px] md:text-sm block text-slate-600">Jan-Mar</span></div>
+                                    <div className="border-l border-slate-700">Q2 <span className="text-[10px] md:text-sm block text-slate-600">Apr-Jun</span></div>
+                                    <div className="border-l border-slate-700">Q3 <span className="text-[10px] md:text-sm block text-slate-600">Jul-Sep</span></div>
+                                    <div className="border-l border-slate-700">Q4 <span className="text-[10px] md:text-sm block text-slate-600">Oct-Dec</span></div>
                                 </div>
                             </div>
 
                             <div className="space-y-4 relative min-h-[400px]">
                                 {tasks.map((task, idx) => (
                                     <div key={idx} className="flex items-center group relative z-10 h-10">
-                                        <div className="w-48 md:w-64 shrink-0 text-base font-bold text-slate-300 truncate pr-4 text-right">
+                                        <div className="w-40 md:w-64 shrink-0 text-xs md:text-base font-bold text-slate-300 truncate pr-4 text-right">
                                             {task.name}
                                         </div>
                                         <div className="flex-1 h-full relative grid-lines border-l border-slate-700">
@@ -1102,7 +1077,7 @@
                                                 className={`absolute h-6 top-2 rounded-sm ${task.color} shadow-[0_0_10px_currentColor] opacity-80 group-hover:opacity-100 transition-all flex items-center pl-2`}
                                                 style={{ left: `${task.start}%`, width: `${task.duration}%` }}
                                             >
-                                                <span className="text-[10px] text-black font-bold opacity-0 group-hover:opacity-100 transition-opacity uppercase whitespace-nowrap">{task.dept}</span>
+                                                <span className="text-[8px] md:text-[10px] text-black font-bold opacity-0 group-hover:opacity-100 transition-opacity uppercase whitespace-nowrap">{task.dept}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1110,20 +1085,23 @@
                             </div>
                         </div>
                     </div>
+                    <div className="md:hidden text-center text-xs text-slate-500 mt-2">
+                        ← 請左右滑動查看完整時程 →
+                    </div>
                 </div>
             );
         };
 
         const SynergyPage = () => {
             return (
-                <div className="animate-fade-in max-w-7xl mx-auto relative z-10">
-                    <div className="mb-12 flex items-center justify-between">
+                <div className="animate-fade-in max-w-7xl mx-auto relative z-10 pb-12">
+                    <div className="mb-8 md:mb-12 flex flex-col md:flex-row items-start md:items-center justify-between">
                         <div>
-                            <h2 className="text-4xl font-bold text-white font-orbitron flex items-center gap-4">
-                                <Icons.CalendarClock className="text-cyan-400 w-10 h-10" />
-                                STRATEGIC_TIMELINE // 戰略時程
+                            <h2 className="text-3xl md:text-4xl font-bold text-white font-orbitron flex items-center gap-4">
+                                <Icons.CalendarClock className="text-cyan-400 w-8 h-8 md:w-10 md:h-10" />
+                                STRATEGIC_TIMELINE
                             </h2>
-                            <p className="text-slate-400 mt-3 text-xl">2026 年度關鍵里程碑規劃</p>
+                            <p className="text-slate-400 mt-3 text-lg md:text-xl">2026 年度關鍵里程碑規劃</p>
                         </div>
                     </div>
                     <GanttChart />
@@ -1134,19 +1112,17 @@
         // --- Layout & Main App ---
 
         const Navbar = ({ currentView, setView, isMuted, toggleMusic }) => {
-            // 1. 新增：控制手機選單開關的狀態
             const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
             const navItems = [
-                { id: 'home', label: '首頁', icon: <Icons.Home size={24} /> },
-                { id: 'concept', label: '概念模型', icon: <Icons.Hexagon size={24} /> },
-                { id: 'strategy', label: '戰略總覽', icon: <Icons.Target size={24} /> },
-                { id: 'data', label: '戰略數據', icon: <Icons.BarChart3 size={24} /> },
-                { id: 'dept', label: '部門部署', icon: <Icons.LayoutDashboard size={24} /> },
-                { id: 'synergy', label: '戰略時程', icon: <Icons.CalendarClock size={24} /> },
+                { id: 'home', label: '首頁', icon: <Icons.Home size={20} /> },
+                { id: 'concept', label: '概念模型', icon: <Icons.Hexagon size={20} /> },
+                { id: 'strategy', label: '戰略總覽', icon: <Icons.Target size={20} /> },
+                { id: 'data', label: '戰略數據', icon: <Icons.BarChart3 size={20} /> },
+                { id: 'dept', label: '部門部署', icon: <Icons.LayoutDashboard size={20} /> },
+                { id: 'synergy', label: '戰略時程', icon: <Icons.CalendarClock size={20} /> },
             ];
 
-            // 2. 新增：點擊項目後，切換頁面並關閉選單
             const handleMobileNavClick = (viewId) => {
                 setView(viewId);
                 setIsMobileMenuOpen(false);
@@ -1154,60 +1130,68 @@
 
             return (
                 <header className="sticky top-0 z-50 bg-[#020617]/95 backdrop-blur-md border-b border-cyan-900/30">
-                    <div className="max-w-7xl mx-auto px-6 lg:px-8 h-24 flex justify-between items-center">
-                        <div className="text-2xl font-bold font-orbitron tracking-widest text-cyan-500 uppercase flex items-center gap-2 cursor-pointer" onClick={() => setView('home')}>
+                    <div className="max-w-7xl mx-auto px-4 lg:px-8 h-16 md:h-24 flex justify-between items-center">
+                        <div className="text-xl md:text-2xl font-bold font-orbitron tracking-widest text-cyan-500 uppercase flex items-center gap-2 cursor-pointer truncate" onClick={() => setView('home')}>
                             2026 SPTS
-                            <span className="text-xs bg-cyan-900/50 px-2 py-1 rounded border border-cyan-500/30 text-cyan-300">CONFIDENTIAL</span>
+                            <span className="text-[10px] md:text-xs bg-cyan-900/50 px-2 py-1 rounded border border-cyan-500/30 text-cyan-300 hidden sm:inline-block">CONFIDENTIAL</span>
                         </div>
 
                         <div className="flex items-center h-full">
-                            {/* 電腦版選單 */}
-                            <nav className="hidden md:flex gap-2 h-full items-end mr-6">
+                            {/* Desktop Menu */}
+                            <nav className="hidden md:flex gap-1 lg:gap-2 h-full items-end mr-4 lg:mr-6">
                                 {navItems.map(item => (
                                     <button
                                         key={item.id}
                                         onClick={() => setView(item.id)}
-                                        className={`px-6 py-4 flex items-center gap-3 font-orbitron transition-all h-20 border-b-4 text-lg
+                                        className={`px-2 lg:px-4 py-2 flex items-center gap-2 font-orbitron transition-all h-20 border-b-4 text-sm lg:text-base
                                             ${currentView === item.id
                                                 ? 'border-cyan-400 text-cyan-400 bg-cyan-900/10'
                                                 : 'border-transparent text-slate-400 hover:text-cyan-200 hover:bg-slate-800/50'
                                             }`}
                                     >
-                                        {item.icon}
-                                        <span className="font-bold">{item.label}</span>
+                                        <div className="shrink-0">{item.icon}</div>
+                                        <span className="font-bold leading-tight text-left">
+                                            {item.label.length >= 4 ? (
+                                                <>
+                                                    {item.label.slice(0, 2)}<br />
+                                                    {item.label.slice(2)}
+                                                </>
+                                            ) : (
+                                                item.label
+                                            )}
+                                        </span>
                                     </button>
                                 ))}
                             </nav>
 
-                            {/* 音樂開關 */}
+                            {/* Music Toggle */}
                             <button
                                 onClick={() => toggleMusic()}
-                                className={`p-3 rounded-full border transition-all mr-4 md:mr-0 ${!isMuted ? 'border-cyan-400 text-cyan-400 shadow-[0_0_10px_currentColor]' : 'border-slate-700 text-slate-600'}`}
+                                className={`p-2 md:p-3 rounded-full border transition-all mr-2 md:mr-0 ${!isMuted ? 'border-cyan-400 text-cyan-400 shadow-[0_0_10px_currentColor]' : 'border-slate-700 text-slate-600'}`}
                                 title={!isMuted ? "Mute Music" : "Play Music"}
                             >
                                 {!isMuted ? <Icons.Volume2 size={20} /> : <Icons.VolumeX size={20} />}
                             </button>
 
-                            {/* 3. 修改：手機版選單按鈕 (加入 onClick) */}
+                            {/* Mobile Hamburger Menu Button */}
                             <button
                                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                                className={`md:hidden p-3 border rounded transition-all ${isMobileMenuOpen ? 'border-cyan-400 text-cyan-400 bg-cyan-900/20' : 'border-cyan-500/30 text-cyan-400'}`}
+                                className={`md:hidden p-2 border rounded transition-all ml-2 ${isMobileMenuOpen ? 'border-cyan-400 text-cyan-400 bg-cyan-900/20' : 'border-slate-700 text-slate-400'}`}
                             >
-                                {/* 如果打開就顯示 X (ChevronUp)，關閉就顯示原本的 icon */}
-                                {isMobileMenuOpen ? <Icons.ChevronUp size={28} /> : <Icons.LayoutDashboard size={28} />}
+                                {isMobileMenuOpen ? <Icons.X size={24} /> : <Icons.Menu size={24} />}
                             </button>
                         </div>
                     </div>
 
-                    {/* 4. 新增：手機版下拉選單 UI */}
+                    {/* Mobile Dropdown Menu */}
                     {isMobileMenuOpen && (
-                        <div className="md:hidden absolute top-24 left-0 w-full bg-[#020617] border-b border-cyan-500/30  z-40 shadow-2xl">
+                        <div className="md:hidden absolute top-16 left-0 w-full bg-[#020617] border-b border-cyan-500/30 z-40 shadow-2xl animate-fade-in">
                             <div className="flex flex-col p-4 gap-2">
                                 {navItems.map(item => (
                                     <button
                                         key={item.id}
                                         onClick={() => handleMobileNavClick(item.id)}
-                                        className={`p-4 flex items-center gap-4 font-orbitron text-lg rounded border border-transparent transition-all
+                                        className={`p-4 flex items-center gap-4 font-orbitron text-lg rounded border border-transparent transition-all whitespace-nowrap
                                             ${currentView === item.id
                                                 ? 'bg-cyan-900/20 border-cyan-500/50 text-cyan-400'
                                                 : 'text-slate-400 hover:bg-slate-800 hover:text-cyan-200'
@@ -1215,7 +1199,6 @@
                                     >
                                         {item.icon}
                                         <span className="font-bold">{item.label}</span>
-                                        {/* 當前頁面指示燈 */}
                                         {currentView === item.id && (
                                             <div className="ml-auto w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_5px_currentColor]"></div>
                                         )}
@@ -1255,7 +1238,7 @@
             const handleStartExperience = (playMusic = false) => {
                 setCurrentView('concept');
                 if (playMusic) {
-                    toggleMusic(true); // forceState=true means "play it" in our toggle logic above
+                    toggleMusic(true); // forceState=true means "play it"
                 }
             }
 
@@ -1276,18 +1259,17 @@
                 <div className="min-h-screen pb-10 flex flex-col relative">
                     <ParticleBackground />
 
-                    {/* Background Audio - Updated with Uploaded File */}
                     <audio ref={audioRef} loop crossOrigin="anonymous">
                         <source src="./battle-of-the-dragons-8037.mp3" type="audio/mpeg" />
                     </audio>
 
                     <Navbar currentView={currentView} setView={setCurrentView} isMuted={isMuted} toggleMusic={() => toggleMusic()} />
 
-                    <main className="flex-grow w-full max-w-7xl mx-auto px-4 lg:px-8 py-12 relative z-10">
+                    <main className="flex-grow w-full max-w-7xl mx-auto px-0 md:px-8 py-6 md:py-12 relative z-10">
                         {renderView()}
                     </main>
 
-                    <footer className="border-t border-slate-800 bg-[#020617] py-8 text-center text-slate-600 text-sm font-mono relative overflow-hidden z-10">
+                    <footer className="border-t border-slate-800 bg-[#020617] py-6 md:py-8 text-center text-slate-600 text-xs md:text-sm font-mono relative overflow-hidden z-10">
                         <div className="scan-line"></div>
                         <p className="relative z-10">2026 STRATEGIC MEETING // CONFIDENTIAL</p>
                     </footer>
